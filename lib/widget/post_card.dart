@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lagto_mobprog/widget/custom_text.dart';
 
-class NewsfeedCard extends StatelessWidget {
+import 'custom_info.dart';
+
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
@@ -13,7 +15,7 @@ class NewsfeedCard extends StatelessWidget {
   final String? imageUrl;
   final String? avatarUrl;
 
-  const NewsfeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -33,6 +35,8 @@ class NewsfeedCard extends StatelessWidget {
     final screenUtilFontUserNameSize = ScreenUtil().setSp(15);
     final screenUtilIconSize = ScreenUtil().setSp(15);
 
+    final textColor = Theme.of(context).colorScheme.onSurface;
+
     return Card(
       margin: EdgeInsets.all(screenUtilSp),
       child: Padding(
@@ -40,20 +44,22 @@ class NewsfeedCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-
             // ── Header Row ──────────────────────────────────────────
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-
-                // Enhancement 2: Avatar widget
-CircleAvatar(
-  radius: ScreenUtil().setSp(20),
-  backgroundImage: avatarUrl != null
-      ? NetworkImage(avatarUrl!)
-      : const AssetImage('assets/images/default_avatar.png') as ImageProvider,
-  backgroundColor: Colors.grey[300],
-),
+                ClipOval(
+                  child: SizedBox.square(
+                    dimension: ScreenUtil().setSp(40),
+                    child: CustomImage(
+                      source: avatarUrl,
+                      fallback: const ColoredBox(
+                        color: Color(0xFFE0E0E0),
+                        child: Icon(Icons.person, color: Colors.black87),
+                      ),
+                    ),
+                  ),
+                ),
 
                 SizedBox(width: screenUtilWidth),
                 Column(
@@ -62,7 +68,7 @@ CircleAvatar(
                     CustomText(
                       text: userName,
                       fontSize: screenUtilFontUserNameSize,
-                      color: Colors.black,
+                      color: textColor,
                       fontWeight: FontWeight.bold,
                     ),
                     Row(
@@ -94,7 +100,7 @@ CircleAvatar(
             CustomText(
               text: postContent,
               fontSize: ScreenUtil().setSp(12),
-              color: Colors.black,
+              color: textColor,
             ),
 
             SizedBox(height: ScreenUtil().setHeight(5)),
@@ -150,12 +156,17 @@ CircleAvatar(
             // ── Comment Input Row ────────────────────────────────────
             Row(
               children: [
-                CircleAvatar(
-                  radius: ScreenUtil().setSp(14),
-                  backgroundImage: avatarUrl != null
-                      ? AssetImage(avatarUrl!) as ImageProvider
-                      : const AssetImage('assets/images/default_avatar.png'),
-                  backgroundColor: Colors.grey[300],
+                ClipOval(
+                  child: SizedBox.square(
+                    dimension: ScreenUtil().setSp(28),
+                    child: CustomImage(
+                      source: avatarUrl,
+                      fallback: const ColoredBox(
+                        color: Color(0xFFE0E0E0),
+                        child: Icon(Icons.person, color: Colors.black87),
+                      ),
+                    ),
+                  ),
                 ),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Container(
@@ -188,7 +199,7 @@ CircleAvatar(
               text: 'View all comments',
               fontSize: ScreenUtil().setSp(12),
               fontWeight: FontWeight.bold,
-              color: Colors.black,
+              color: textColor,
             ),
           ],
         ),
@@ -214,27 +225,13 @@ class PostImageWidget extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(ScreenUtil().setSp(4)),
-        child: imageUrl != null
-            ? Image.asset(
-                imageUrl!,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) {
-                  return Container(
-                    color: Colors.grey[200],
-                    child: Icon(Icons.broken_image, color: Colors.grey),
-                  );
-                },
-              )
-            : Image.asset(
-                'assets/images/iron_man.jpg',
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) {
-                  return Container(
-                    color: Colors.grey[200],
-                    child: Icon(Icons.broken_image, color: Colors.grey),
-                  );
-                },
-              ),
+        child: CustomImage(
+          source: imageUrl,
+          fallback: const ColoredBox(
+            color: Color(0xFFEEEEEE),
+            child: Icon(Icons.broken_image, color: Colors.grey),
+          ),
+        ),
       ),
     );
   }

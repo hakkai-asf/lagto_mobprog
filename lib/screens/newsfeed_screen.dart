@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lagto_mobprog/constant.dart';
-import 'package:lagto_mobprog/widget/newsfeed_card.dart';
+import 'package:lagto_mobprog/widget/post_card.dart';
 
 class NewsfeedScreen extends StatelessWidget {
   const NewsfeedScreen({super.key});
@@ -14,7 +14,7 @@ class NewsfeedScreen extends StatelessWidget {
         itemCount: _posts.length,
         itemBuilder: (context, index) {
           final post = _posts[index];
-          return NewsfeedCard(
+          return PostCard(
             userName: post.userName,
             postContent: post.content,
             date: post.date,
@@ -23,6 +23,7 @@ class NewsfeedScreen extends StatelessWidget {
             numOfShares: post.shares,
             hasImage: post.hasImage,
             imageUrl: post.imageUrl,
+            avatarUrl: post.avatarUrl,
           );
         },
       ),
@@ -40,6 +41,7 @@ class _PostData {
     required this.shares,
     this.hasImage = false,
     this.imageUrl,
+    this.avatarUrl,
   });
 
   final String userName;
@@ -50,11 +52,13 @@ class _PostData {
   final int shares;
   final bool hasImage;
   final String? imageUrl;
+  final String? avatarUrl;
 }
 
 const _posts = <_PostData>[
   _PostData(
     userName: 'Maya Cruz',
+    avatarUrl: 'assets/images/profile_avatar.jpg',
     content: 'Starting the week with a fresh set of goals.',
     date: 'November 25',
     likes: 42,
@@ -63,7 +67,9 @@ const _posts = <_PostData>[
   ),
   _PostData(
     userName: 'Noah Reyes',
+    avatarUrl: 'https://i.redd.it/vxjoya9vcd841.jpg',
     content: 'Golden hour makes every walk better.',
+    imageUrl: 'assets/images/photo1.jpg',
     date: 'November 24',
     likes: 86,
     comments: 12,

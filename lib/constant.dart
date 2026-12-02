@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+const Color profileBlue = Color(0xFF1877F2);
+
 const Color appBackground = Color(0xFF181A2F);
 const Color appSurface = Color(0xFF242E49);
 const Color appSurfaceLight = Color(0xFF37415C);
