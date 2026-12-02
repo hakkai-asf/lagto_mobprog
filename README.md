@@ -73,6 +73,20 @@ consistent custom palette. Missing or failed network images are handled by an
 broken image. Shared colors are centralized in `constant.dart`, making the
 theme easier to maintain and apply consistently.
 
+## Lab Activity 3: Discussion
+
+I reused `PostCard` from the newsfeed to show posts on the profile. I passed
+in the profile name, post text, date, and likes through the same constructor.
+I also reused `CustomInfo` from the notifications screen for the About tab
+and used `CustomButton` for the Follow and Message buttons.
+
+One challenge was handling image values from different sources. The same
+image widget now uses `Image.asset` for local files and `Image.network`
+for web URLs. Empty values and images that fail to load display a fallback
+icon. Another challenge was fitting the tabs below the profile header.
+I gave the `TabBarView` the available space and used `GridView.count` to
+arrange the photos in two columns.
+
 ## Technologies Used
 
 - Flutter

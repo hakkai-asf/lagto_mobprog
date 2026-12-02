@@ -16,7 +16,11 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
-  static const _titles = ['PulseBoard', 'Notifications', 'Profile'];
+  static const _titles = [
+    'PulseBoard',
+    'Notifications',
+    ProfileScreen.profileName,
+  ];
 
   @override
   void dispose() {
@@ -26,16 +30,16 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isProfile = _selectedIndex == 2;
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: appPrimaryDark,
+        backgroundColor: isProfile ? const Color(0xFFF3EFFA) : appPrimaryDark,
         shadowColor: appPrimaryDark,
         elevation: 2,
         title: CustomText(
           text: _titles[_selectedIndex],
           fontSize: ScreenUtil().setSp(25),
-          color: appTextPrimary,
-          fontFamily: 'Klavika',
+          color: isProfile ? profileBlue : appTextPrimary,
           fontWeight: FontWeight(700),
         ), // CustomText
       ), // AppBar
@@ -53,7 +57,7 @@ class _HomeScreenState extends State<HomeScreen> {
         },
       ), // PageView
       bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: appSurface,
+        backgroundColor: isProfile ? const Color(0xFFFCF8FF) : appSurface,
         type: BottomNavigationBarType.fixed,
         showUnselectedLabels: false,
         showSelectedLabels: false,
@@ -66,8 +70,8 @@ class _HomeScreenState extends State<HomeScreen> {
           ), // BottomNavigationBarItem
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
-        selectedItemColor: appAccent,
-        unselectedItemColor: appTextPrimary,
+        selectedItemColor: isProfile ? profileBlue : appAccent,
+        unselectedItemColor: isProfile ? Colors.grey : appTextPrimary,
         currentIndex: _selectedIndex,
       ), // BottomNavigationBar
     ); // Scaffold

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lagto_mobprog/constant.dart';
-import 'package:lagto_mobprog/widget/notification_widget.dart';
+import 'package:lagto_mobprog/widget/custom_info.dart';
 
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
@@ -14,8 +14,9 @@ class NotificationScreen extends StatelessWidget {
         separatorBuilder: (_, _) => const Divider(height: 1),
         itemBuilder: (context, index) {
           final number = index + 1;
-          return NotificationWidget(
+          return CustomInfo(
             name: _names[index % _names.length],
+            avatarUrl: _avatars[index % _names.length],
             post: 'Post $number',
             description: _descriptions[index % _descriptions.length],
           );
@@ -39,4 +40,12 @@ const _descriptions = <String>[
   'shared your post.',
   'mentioned you in a comment.',
   'started following you.',
+];
+
+const _avatars = <String?>[
+  'assets/images/profile_avatar.jpg',
+  'https://i.redd.it/vxjoya9vcd841.jpg',
+  '',
+  null,
+  null,
 ];
