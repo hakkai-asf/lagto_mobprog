@@ -73,7 +73,7 @@ consistent custom palette. Missing or failed network images are handled by an
 broken image. Shared colors are centralized in `constant.dart`, making the
 theme easier to maintain and apply consistently.
 
-## Lab Activity 3: Discussion
+## Lab Activity 3A: Discussion
 
 I reused `PostCard` from the newsfeed to show posts on the profile. I passed
 in the profile name, post text, date, and likes through the same constructor.
