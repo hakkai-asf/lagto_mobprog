@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:lagto_mobprog/screens/detail_screen.dart';
 import 'package:lagto_mobprog/widget/custom_text.dart';
 
 import 'custom_info.dart';
@@ -37,7 +38,7 @@ class PostCard extends StatelessWidget {
 
     final textColor = Theme.of(context).colorScheme.onSurface;
 
-    return Card(
+    final card = Card(
       margin: EdgeInsets.all(screenUtilSp),
       child: Padding(
         padding: EdgeInsets.all(screenUtilSp),
@@ -204,6 +205,25 @@ class PostCard extends StatelessWidget {
           ],
         ),
       ),
+    );
+
+    return InkWell(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => DetailScreen(
+              userName: userName,
+              postContent: postContent,
+              date: date,
+              numOfLikes: numOfLikes ?? 0,
+              imageUrl: hasImage == true ? imageUrl ?? '' : '',
+              profileImageUrl: avatarUrl ?? '',
+            ),
+          ),
+        );
+      },
+      child: card,
     );
   }
 }

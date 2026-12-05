@@ -180,16 +180,19 @@ class ProfileScreen extends StatelessWidget {
       padding: EdgeInsets.zero,
       children: const [
         CustomInfo(
+          atProfiles: true,
           name: 'School',
           post: 'National University',
           description: 'College of Computing and Information Technologies',
         ),
         CustomInfo(
+          atProfiles: true,
           name: 'Course',
           post: 'Mobile Programming',
           description: 'Learning to build mobile apps with Flutter',
         ),
         CustomInfo(
+          atProfiles: true,
           name: 'Project',
           post: 'PulseBoard',
           description: 'A Flutter app for my laboratory activities',
