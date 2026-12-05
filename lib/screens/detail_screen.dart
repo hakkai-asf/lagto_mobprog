@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lagto_mobprog/widget/custom_text.dart';
 
-class DetailScreen extends StatelessWidget {
+class DetailScreen extends StatefulWidget {
   const DetailScreen({
     super.key,
     required this.userName,
@@ -21,18 +21,31 @@ class DetailScreen extends StatelessWidget {
   final String profileImageUrl;
 
   @override
+  State<DetailScreen> createState() => _DetailScreenState();
+}
+
+class _DetailScreenState extends State<DetailScreen> {
+  late int likes;
+
+  @override
+  void initState() {
+    super.initState();
+    likes = widget.numOfLikes;
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(centerTitle: true, title: Text(userName)),
+      appBar: AppBar(centerTitle: true, title: Text(widget.userName)),
       body: Container(
         color: Colors.white,
         height: ScreenUtil().screenHeight,
         child: SingleChildScrollView(
           child: Column(
             children: [
-              if (imageUrl.isNotEmpty)
+              if (widget.imageUrl.isNotEmpty)
                 _image(
-                  imageUrl,
+                  widget.imageUrl,
                   width: double.infinity,
                   height: ScreenUtil().setHeight(330),
                 ),
@@ -46,10 +59,10 @@ class DetailScreen extends StatelessWidget {
                     CircleAvatar(
                       radius: ScreenUtil().setWidth(20),
                       backgroundColor: Colors.grey[300],
-                      backgroundImage: profileImageUrl.isEmpty
+                      backgroundImage: widget.profileImageUrl.isEmpty
                           ? null
-                          : _imageProvider(profileImageUrl),
-                      child: profileImageUrl.isEmpty
+                          : _imageProvider(widget.profileImageUrl),
+                      child: widget.profileImageUrl.isEmpty
                           ? const Icon(Icons.person)
                           : null,
                     ),
@@ -58,7 +71,7 @@ class DetailScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         CustomText(
-                          text: userName,
+                          text: widget.userName,
                           fontSize: ScreenUtil().setSp(15),
                           color: Colors.black,
                           fontWeight: FontWeight.bold,
@@ -66,7 +79,7 @@ class DetailScreen extends StatelessWidget {
                         Row(
                           children: [
                             CustomText(
-                              text: date,
+                              text: widget.date,
                               fontSize: ScreenUtil().setSp(12),
                               color: Colors.grey,
                             ),
@@ -85,6 +98,23 @@ class DetailScreen extends StatelessWidget {
                   ],
                 ),
               ),
+              if (widget.postContent.isNotEmpty)
+                Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    ScreenUtil().setWidth(20),
+                    ScreenUtil().setHeight(10),
+                    ScreenUtil().setWidth(20),
+                    0,
+                  ),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: CustomText(
+                      text: widget.postContent,
+                      fontSize: ScreenUtil().setSp(12),
+                      color: Colors.black,
+                    ),
+                  ),
+                ),
               SizedBox(height: ScreenUtil().setHeight(15)),
               const Divider(),
               Padding(
@@ -94,11 +124,13 @@ class DetailScreen extends StatelessWidget {
                 child: Row(
                   children: [
                     TextButton.icon(
-                      onPressed: () {},
+                      onPressed: () {
+                        setState(() {
+                          likes++;
+                        });
+                      },
                       icon: const Icon(Icons.thumb_up_alt_outlined),
-                      label: Text(
-                        numOfLikes == 0 ? 'Like' : numOfLikes.toString(),
-                      ),
+                      label: Text(likes == 0 ? 'Like' : likes.toString()),
                     ),
                     TextButton.icon(
                       onPressed: () {},

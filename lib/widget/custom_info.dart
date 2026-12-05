@@ -62,10 +62,12 @@ class CustomInfo extends StatelessWidget {
                   fallback: ColoredBox(
                     color: appPrimary,
                     child: Center(
-                      child: Text(
-                        name.isEmpty ? '?' : name[0],
-                        style: const TextStyle(color: appTextPrimary),
-                      ),
+                      child: atProfiles
+                          ? Text(
+                              name.isEmpty ? '?' : name[0],
+                              style: const TextStyle(color: appTextPrimary),
+                            )
+                          : const Icon(Icons.person, color: appTextPrimary),
                     ),
                   ),
                 ),
