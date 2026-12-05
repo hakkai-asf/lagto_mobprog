@@ -19,6 +19,9 @@ class NotificationScreen extends StatelessWidget {
             avatarUrl: _avatars[index % _names.length],
             post: 'Post $number',
             description: _descriptions[index % _descriptions.length],
+            date: 'December 5, 2026',
+            numOfLikes: number * 10,
+            imageUrl: 'assets/images/profile_cover.jpg',
           );
         },
       ),
